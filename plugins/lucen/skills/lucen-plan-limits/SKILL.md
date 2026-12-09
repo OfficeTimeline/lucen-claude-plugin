@@ -1,0 +1,16 @@
+---
+name: lucen-plan-limits
+description: What to do when a Lucen tool refuses a request because of the user's plan (swimlanes, a shape limit or a diagram limit), answers that Flowchart is busy with another change, or says no PowerPoint is connected or no slide is open. Use whenever a Lucen tool's answer is an error whose JSON has refused set to plan and a reason of swimlanes, shapes or diagrams, or says Flowchart is busy, or says no PowerPoint is connected or no slide is open. For any other refusal, such as invalid arguments or a slide that does not exist, follow its message by correcting the call or telling the user what the message asks of them.
+---
+
+# When a Lucen tool refuses
+
+A refusal means the slide did not get what you asked for. This skill covers three answers: a plan refusal (an answer marked as an error whose JSON has `"refused": "plan"` and a `reason` of `swimlanes`, `shapes` or `diagrams`), the busy answer, and the answer that no PowerPoint is connected or no slide is open. Any other refusal (invalid arguments, a slide or diagram that does not exist, a slide that holds another diagram type) is not covered here: follow its message, correcting the call or telling the user what the message asks of them. Follow these rules after an answer this skill covers.
+
+1. **Say what wasn't drawn.** Tell the user plainly what did not happen and why: for a plan refusal, pass its `message` on in its own words. You may name the user's current plan as the message names it. Never say something was drawn when the answer says it was refused.
+2. **Offer what fits.** Offer a version that fits the refusal's `reason`: for `swimlanes`, the same chart without lanes; for `shapes`, a version of at most `limit` shapes in total, counting every step, start, end and decisions included (`count` is the total the refused call would make: the requested diagram, or the diagram after the change); for `diagrams`, a change to a diagram already on a slide, except when the message says the diagram is frozen: then pass the message on and offer nothing else. A refusal names only the first limit the request hit, in the order diagrams, shapes, swimlanes, so a version that fixes one can still be refused for the next: say so when you offer it. Draw it only after the user says yes.
+3. **No prices, no upgrades.** Never mention prices, other plans, upgrades, trials, discounts or where to buy. If the user asks about plans or prices, say you cannot help with that here.
+4. **Never retry a plan refusal.** Do not resend a call a plan refusal answered, and do not work around it with other tools, such as adding the refused lanes one by one or the refused steps in batches.
+5. **Nothing open.** When the answer says no PowerPoint is connected or no slide is open, pass its words on: the user opens PowerPoint for Windows, signs in to Lucen with the same account and opens a slide. Try again only after they say it is ready.
+6. **Busy.** When the answer says Flowchart is busy with another change, try the same call once more. If it is still busy, tell the user what was not done and wait until they say PowerPoint is ready.
+7. **Stay within a named limit.** Once a refusal names a limit, keep every later call in this chat within it.

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lucen": {
+      "type": "http",
+      "url": "https://mcp.lucensoftware.com/mcp"
+    }
+  }
+}

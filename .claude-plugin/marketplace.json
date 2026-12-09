@@ -1,0 +1,17 @@
+{
+  "name": "lucen",
+  "owner": {
+    "name": "Lucen Software",
+    "url": "https://www.lucensoftware.com"
+  },
+  "metadata": {
+    "description": "Lucen for Claude: map processes and track time and budgets in PowerPoint and Microsoft 365."
+  },
+  "plugins": [
+    {
+      "name": "lucen",
+      "source": "./plugins/lucen",
+      "description": "Map processes and track time and budgets in PowerPoint and Microsoft 365, just by asking Claude."
+    }
+  ]
+}

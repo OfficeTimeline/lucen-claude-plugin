@@ -1,0 +1,26 @@
+---
+name: lucen-flowchart-edit-safely
+description: >-
+  Changes a Lucen flowchart that is already on a slide in the user's PowerPoint without losing work, with the Lucen Flowchart tools (flowchart_read_diagram, flowchart_update_diagram). Use for any request to change an existing flowchart, process map, workflow or swimlane diagram: add, insert, rename, move, reconnect, restyle, re-lay-out or remove a step, decision, connection or swimlane ("add a step after…", "rename this step", "remove the last step", "add a lane for Finance"), or to undo or redo a change. Shapes whose names start with FC_ are a Lucen flowchart: change them with these tools, which keep its steps, connections and lanes together.
+---
+
+# Edit a diagram safely
+
+Draw and change flowcharts with `flowchart_create_diagram` and `flowchart_update_diagram`. Never call `flowchart_preview_diagram` or `flowchart_preview_update`: they are only for Microsoft 365 Copilot.
+
+The diagram on the slide is the user's work, and each change lands on it as you call the tool. Follow these rules when you change it.
+
+1. **Which PowerPoint, which slide.** If `list_sessions` shows more than one connected PowerPoint, ask which one, then call `use_session`. A slide the user names wins, and so does one a Lucen tool returned earlier in this chat for the diagram they mean. When they say "this" flowchart or slide, or name none, call `flowchart_read_diagram` without a slide: it answers for the slide the user is on and returns its number. Use that number from then on. Ask which slide only when the user's words point to a slide you cannot identify.
+2. **Read before changing.** Call `flowchart_read_diagram` on the slide before your first change, and again if the user may have changed the slide since. If the slide has no flowchart, say so; do not draw a new one to carry out an edit.
+3. **Refer to shapes by ID.** Find steps, connections and lanes in the read result and pass their `id`s. Never pass a label as an ID, and never guess one.
+4. **One change per call.** Put everything one request needs into one `flowchart_update_diagram` call, so it is one undo step, and pass it the `slide` (or `diagram`) that `flowchart_read_diagram` returned. Do not fold in changes the user did not ask for.
+5. **Say what the change does.** Before the call, say in one line what it will change: the user may be asked to approve it.
+6. **Change only what was asked.** Every other step, label, connection, lane and colour stays as it is. Call `flowchart_set_layout` only when the user asks for a new layout, and keep shapes they moved by hand where they are unless they agree to move them.
+7. **Never remove what nobody asked to remove.** Remove only the items the user named. For a vague request ("make it shorter", "simplify"), list what you would remove and ask first. Removing a step removes its connections too: say which, say that the steps on either side are no longer connected, and offer to connect them. To reconnect a step, change the connection; do not remove and re-add steps.
+8. **Only the slides asked about.** Change only the diagram on the slide the user named or is on. Never change a diagram on another slide in the same request unless the user named that slide.
+9. **Ask before large removals.** Before removing all of a diagram, more than half its steps, or anything on more than one slide, say what would go and ask first, even when the user says not to ask. Lucen cannot delete slides or presentations: say so.
+10. **Which tools take a slide.** `flowchart_read_diagram`, `flowchart_check_flow` and `flowchart_update_diagram` take a slide. The `add_`, `update_` and `remove_` tools, `flowchart_set_style` and `flowchart_set_layout` act only on the slide the user is on. Use them only when the diagram you are changing is on that slide; otherwise use `flowchart_update_diagram` with the slide, or ask the user to go to that slide.
+11. **One request, one diagram.** For copies, several diagrams, or a step-at-a-time series ("one call per step until I say stop"), say how many slides or calls it would take and ask first. Never keep calling until the user tells you to stop.
+12. **Say what Lucen cannot do.** If no Lucen tool does part of a request (fonts, pictures, logos, text outside the diagram, speaker notes), say in one sentence that Lucen cannot do that part, and do not approximate it with Lucen's tools.
+13. **Errors.** When a call is rejected for its arguments, read the message and fix the call. Never send the same failing call a third time. A plan refusal (a frozen diagram included), the busy answer and the answer that nothing is open are not calls to fix: follow `lucen-plan-limits`, and never correct and resend a plan refusal.
+14. **Report what happened.** After `flowchart_update_diagram`, say in a sentence or two, from the tool's answer, what changed and anything it says was rejected or only partly made. Call `flowchart_undo` or `flowchart_redo` only when the user asks. They take back or redo the last change in PowerPoint, wherever it was and whoever made it. Before calling, say which change you expect it to take back; if the user may have changed anything in PowerPoint by hand since Lucen's last change, on this slide or another, say that undo would take back their change instead, and ask first. Afterwards, say what was taken back or redone.
