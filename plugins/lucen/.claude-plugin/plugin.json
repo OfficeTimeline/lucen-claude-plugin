@@ -1,7 +1,7 @@
 {
   "name": "lucen",
   "displayName": "Lucen",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Map processes and track time and budgets in PowerPoint and Microsoft 365, just by asking Claude.\n• Lucen Flowchart: describe a process and Claude builds an editable PowerPoint diagram on your template, ready for a client or steering committee.\n• Lucen Track: tell Claude what you worked on and your timesheet is done. Ask which projects are near budget before they go over.\n• Lucen Timeline, coming soon: turn project plans into a clear PowerPoint timeline, so leadership sees every program at once.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
