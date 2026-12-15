@@ -1,7 +1,7 @@
 ---
 name: lucen-flowchart-edit-safely
 description: >-
-  Changes a Lucen flowchart that is already on a slide in the user's PowerPoint without losing work, with the Lucen Flowchart tools (flowchart_read_diagram, flowchart_update_diagram). Use for any request to change an existing flowchart, process map, workflow or swimlane diagram: add, insert, rename, move, reconnect, restyle, re-lay-out or remove a step, decision, connection or swimlane ("add a step after…", "rename this step", "remove the last step", "add a lane for Finance"), or to undo or redo a change. Shapes whose names start with FC_ are a Lucen flowchart: change them with these tools, which keep its steps, connections and lanes together.
+  Changes a Lucen flowchart already on a slide in PowerPoint, with the Lucen Flowchart tools (flowchart_read_diagram, flowchart_update_diagram). Use to change an existing flowchart, process map, workflow or swimlane diagram: add, insert, rename, move, reconnect, restyle, re-lay-out or remove a step, decision, connection or swimlane, put it in swimlanes by role ("put this in swimlanes"), undo or redo. Also any request about "this", "it" or "the flowchart" already on the slide, even when it lists steps or roles. A new flowchart is for lucen-flowchart-from-description. Shapes whose names start with FC_ are a Lucen flowchart: use these tools.
 ---
 
 # Edit a diagram safely
@@ -11,7 +11,7 @@ Draw and change flowcharts with `flowchart_create_diagram` and `flowchart_update
 The diagram on the slide is the user's work, and each change lands on it as you call the tool. Follow these rules when you change it.
 
 1. **Which PowerPoint, which slide.** If `list_sessions` shows more than one connected PowerPoint, ask which one, then call `use_session`. A slide the user names wins, and so does one a Lucen tool returned earlier in this chat for the diagram they mean. When they say "this" flowchart or slide, or name none, call `flowchart_read_diagram` without a slide: it answers for the slide the user is on and returns its number. Use that number from then on. Ask which slide only when the user's words point to a slide you cannot identify.
-2. **Read before changing.** Call `flowchart_read_diagram` on the slide before your first change, and again if the user may have changed the slide since. If the slide has no flowchart, say so; do not draw a new one to carry out an edit.
+2. **Read before changing.** Call `flowchart_read_diagram` on the slide before your first change, and again if the user may have changed the slide since. If the slide has no flowchart, say so; do not draw a new one to carry out an edit. If the user asked for a new flowchart, follow `lucen-flowchart-from-description`.
 3. **Refer to shapes by ID.** Find steps, connections and lanes in the read result and pass their `id`s. Never pass a label as an ID, and never guess one.
 4. **One change per call.** Put everything one request needs into one `flowchart_update_diagram` call, so it is one undo step, and pass it the `slide` (or `diagram`) that `flowchart_read_diagram` returned. Do not fold in changes the user did not ask for.
 5. **Say what the change does.** Before the call, say in one line what it will change: the user may be asked to approve it.
