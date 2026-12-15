@@ -9,7 +9,7 @@
   },
   "plugins": [
     {
-      "name": "lucen",
+      "name": "lucen-software",
       "source": "./plugins/lucen",
       "description": "Map processes and track time and budgets in PowerPoint and Microsoft 365, just by asking Claude."
     }
