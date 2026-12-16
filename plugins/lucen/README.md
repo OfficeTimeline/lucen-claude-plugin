@@ -12,7 +12,7 @@ Map processes, and track time and project budgets, just by asking Claude. Ask fo
 
 ## Before you start
 
-1. Install this plugin, open its **Connectors** tab, connect **Lucen** and sign in with your Lucen account. In Claude Code: `/plugin install lucen --marketplace OfficeTimeline/lucen-claude-plugin`.
+1. Install this plugin, open its **Connectors** tab, connect **Lucen** and sign in with your Lucen account. In Claude Code: `/plugin install lucen-software --marketplace OfficeTimeline/lucen-claude-plugin`.
 2. For flowcharts: install Lucen Flowchart for PowerPoint on Windows, sign in with the same Lucen account, and keep the slide you want to work on open.
 3. For time tracking: nothing more to install. If Claude says your Lucen account isn't linked to Lucen Track yet, sign in to Lucen Track once with your Lucen account.
 

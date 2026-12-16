@@ -11,10 +11,10 @@ The plugin is in [`plugins/lucen/`](plugins/lucen/). Its [README](plugins/lucen/
 **In Claude Code:**
 
 ```
-/plugin install lucen --marketplace OfficeTimeline/lucen-claude-plugin
+/plugin install lucen-software --marketplace OfficeTimeline/lucen-claude-plugin
 ```
 
-On a Claude Code older than 2.1.275, use two steps: `/plugin marketplace add OfficeTimeline/lucen-claude-plugin`, then `/plugin install lucen@lucen`. Connect Lucen when Claude Code asks, and sign in with your Lucen account.
+On a Claude Code older than 2.1.275, use two steps: `/plugin marketplace add OfficeTimeline/lucen-claude-plugin`, then `/plugin install lucen-software@lucen`. Connect Lucen when Claude Code asks, and sign in with your Lucen account.
 
 ## What you need
 
