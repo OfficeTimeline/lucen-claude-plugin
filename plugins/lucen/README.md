@@ -20,9 +20,9 @@ Map processes, and track time and project budgets, just by asking Claude. Ask fo
 
 - **The Lucen connector.** One sign-in for both products. It links Claude to Lucen Flowchart, the Lucen add-in running in your PowerPoint, and to your Lucen Track account.
 - **Skills for flowcharts**, which Claude loads when they fit your request:
-  - `lucen-flowchart-from-description` draws a flowchart, process map or decision tree you describe, with short steps, labelled decisions, and a start and end when the process branches;
+  - `lucen-flowchart-from-description` draws a flowchart, process map or decision tree you describe, with short steps, labeled decisions, and a start and end when the process branches;
   - `lucen-flowchart-from-document` maps the process in a procedure, policy, email thread or notes, with roles as lanes;
-  - `lucen-flowchart-check-and-fix` finds dead ends, loops with no way out and unlabelled decisions, and fixes them when you agree;
+  - `lucen-flowchart-check-and-fix` finds dead ends, loops with no way out and unlabeled decisions, and fixes them when you agree;
   - `lucen-flowchart-fit-the-slide` keeps a diagram readable at slide size and offers to split a long process;
   - `lucen-flowchart-edit-safely` reads the diagram first and changes only what you asked;
   - `lucen-plan-limits` says plainly what a refused request didn't draw, and offers what fits.
