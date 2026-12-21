@@ -1,7 +1,7 @@
 {
   "name": "lucen-software",
-  "displayName": "Lucen Software",
-  "version": "1.0.5",
+  "displayName": "Lucen",
+  "version": "1.0.6",
   "description": "The Lucen plugin adds skills to the connector, so Claude follows each workflow the right way. Lucen Flowchart: describe a process or share an SOP, and Claude builds an editable PowerPoint diagram on your template, then checks that every step connects, even after your own edits. Lucen Track: tell Claude what you worked on and Claude logs it in your timesheet, or ask which projects are close to budget before they go over.",
   "icon": "./.claude-plugin/icon.png",
   "author": {
